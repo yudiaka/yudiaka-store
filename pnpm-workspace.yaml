@@ -1,0 +1,14 @@
+# pnpm settings for this store (pnpm 10.16 or newer reads them; npm and yarn ignore this file).
+#
+# The store is one standalone project. Without a `packages` list pnpm treats only this folder as the workspace, so
+# nothing above it is picked up.
+#
+# `brainerce` (the Brainerce SDK) is exempt from pnpm's minimum release age. pnpm 11 and 12 refuse a version younger
+# than a day (ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION), and the SDK is published by Brainerce itself, so a store built
+# the day a new SDK ships (a Docker build, CI, a fresh install) would fail for no reason. Every other package keeps the
+# age rule.
+#
+# A Docker build must copy this file next to package.json BEFORE `pnpm install`:
+#   COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+minimumReleaseAgeExclude:
+  - brainerce

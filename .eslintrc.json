@@ -1,0 +1,68 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "overrides": [
+    {
+      "files": ["src/ui/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/core/lib/*",
+                  "!@/core/lib/auth",
+                  "!@/core/lib/brainerce",
+                  "!@/core/lib/brainerce.server",
+                  "!@/core/lib/capabilities",
+                  "!@/core/lib/display-price",
+                  "!@/core/lib/image-hosts",
+                  "!@/core/lib/kit",
+                  "!@/core/lib/add-to-cart-error",
+                  "!@/core/lib/coupon-error",
+                  "!@/core/lib/loyalty-credit",
+                  "!@/core/lib/navigation",
+                  "!@/core/lib/product-options",
+                  "!@/core/lib/sale-price",
+                  "!@/core/lib/safe-http-url",
+                  "!@/core/lib/reviews-disabled",
+                  "!@/core/lib/sanitize",
+                  "!@/core/lib/tracking",
+                  "!@/core/lib/sanitize-html",
+                  "!@/core/lib/sdk-compat",
+                  "!@/core/lib/translations",
+                  "!@/core/lib/use-currency",
+                  "!@/core/lib/utils"
+                ],
+                "message": "UI consumes data via @/core/hooks/* and @/core/providers/* — not core internals. (Approved presentation helpers are exempt.)"
+              }
+            ]
+          }
+        ],
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "JSXOpeningElement[name.name='a']:has(JSXAttribute[name.name='href']):not(:has(JSXAttribute[name.name='target'][value.value='_blank'])):not(:has(JSXAttribute[name.name='href'][value.value=/^(https?:|mailto:|tel:|#)/])):not(:has(JSXAttribute[name.name='href'] > JSXExpressionContainer > TemplateLiteral[quasis.0.value.raw=/^(https?:|mailto:|tel:|#)/]))",
+            "message": "A raw <a href> to an internal or dynamic URL reloads the whole page on every click. Use <SmartLink href={...}> from '@/core/lib/navigation': it renders a client-side, locale-aware link for '/paths' and a plain <a> for http(s), mailto:, tel: and #anchors. (A literal https://, mailto:, tel: or #anchor href, or any <a target=\"_blank\">, is allowed as it is.)"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/core/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/ui/*"],
+                "message": "core/ must never depend on presentation (ui/)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
