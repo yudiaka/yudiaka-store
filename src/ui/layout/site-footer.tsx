@@ -5,6 +5,7 @@
  * Also mounts the floating WhatsApp button, which hides itself on cart/checkout.
  */
 import * as React from 'react';
+import { XCircle } from 'lucide-react';
 import { Link, SmartLink } from '@/core/lib/navigation';
 import type { Content } from 'brainerce';
 import { messages as staticMessages } from '@/i18n';
@@ -120,8 +121,15 @@ export async function SiteFooter({ footer, storeName }: SiteFooterProps) {
         )}
       </div>
 
-      <div className="border-t border-[#2A3766] px-6 py-4 text-center text-sm">
-        {data?.copyright ?? `© ${year} ${brandLabel} · ${tj.rights}`}
+      <div className="container-narrow flex flex-col items-center justify-between gap-3 border-t border-[#2A3766] py-4 text-center text-sm sm:flex-row">
+        <span>{data?.copyright ?? `© ${year} ${brandLabel} · ${tj.rights}`}</span>
+        <Link
+          href="/cancel"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-gold px-5 py-2 text-base font-bold text-[#0E1735] transition-colors hover:bg-transparent hover:text-gold"
+        >
+          <XCircle className="h-4 w-4" aria-hidden />
+          {t.linkCancel}
+        </Link>
       </div>
 
       <WhatsAppButton />
