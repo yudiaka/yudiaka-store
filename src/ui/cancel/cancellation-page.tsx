@@ -20,6 +20,8 @@ import type { ContactFormPublic, ContactFormPublicField } from 'brainerce';
 import { getClient } from '@/core/lib/brainerce';
 import { useTranslations } from '@/core/lib/translations';
 import { LoadingSpinner } from '@/ui/shared/loading-spinner';
+import { CANCELLATION_PRIVACY_NOTICE } from '@/ui/legal/legal-content';
+import { RichText } from '@/ui/legal/legal-page';
 
 const FORM_KEY = 'cancellation';
 /** Keys that are required no matter how the dashboard form is configured. */
@@ -167,8 +169,8 @@ export function CancellationPage() {
       for (const field of schema.fields) reset[field.key] = defaultValueFor(field);
       setValues(reset);
       setHoneypot('');
-    } catch (err) {
-      setSubmitError(err instanceof Error && err.message ? err.message : tc('genericError'));
+    } catch {
+      setSubmitError(t('sendFailed'));
     } finally {
       setLoading(false);
     }
@@ -286,6 +288,7 @@ export function CancellationPage() {
               >
                 {t('phone')}
               </a>
+              <span className="text-sm">{t('inPerson')}</span>
             </div>
           </li>
           <li className="flex items-start gap-3">
@@ -296,7 +299,12 @@ export function CancellationPage() {
             </div>
           </li>
         </ul>
+        <p className="mt-5 text-sm">{t('oralNote')}</p>
       </section>
+
+      <p className="text-muted-foreground mt-6 text-sm leading-7">
+        <RichText text={CANCELLATION_PRIVACY_NOTICE} />
+      </p>
     </div>
   );
 }

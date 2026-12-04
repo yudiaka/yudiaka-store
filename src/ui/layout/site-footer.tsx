@@ -43,6 +43,13 @@ export async function SiteFooter({ footer, storeName }: SiteFooterProps) {
     { url: '/cart', label: t.linkCart },
   ];
 
+  const legalLinks = [
+    { url: '/terms', label: t.linkTerms },
+    { url: '/privacy', label: t.linkPrivacy },
+    { url: '/shipping-returns', label: t.linkShipping },
+    { url: '/accessibility', label: t.linkAccessibility },
+  ];
+
   return (
     <footer className="mt-auto bg-[#0E1735] text-[#E9D9A6]">
       <div className="container-narrow grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,6 +127,17 @@ export async function SiteFooter({ footer, storeName }: SiteFooterProps) {
           </nav>
         )}
       </div>
+
+      <nav
+        aria-label={t.legalTitle}
+        className="container-narrow flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#2A3766] py-4 text-sm"
+      >
+        {legalLinks.map((link) => (
+          <Link key={link.url} href={link.url} className={linkCls}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
 
       <div className="container-narrow flex flex-col items-center justify-between gap-3 border-t border-[#2A3766] py-4 text-center text-sm sm:flex-row">
         <span>{data?.copyright ?? `© ${year} ${brandLabel} · ${tj.rights}`}</span>

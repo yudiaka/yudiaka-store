@@ -87,6 +87,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/products', priority: 0.9 },
     { path: '/faq', priority: 0.5 },
     { path: '/contact', priority: 0.5 },
+    { path: '/cancel', priority: 0.3 },
+    { path: '/terms', priority: 0.3 },
+    { path: '/privacy', priority: 0.3 },
+    { path: '/shipping-returns', priority: 0.4 },
+    { path: '/accessibility', priority: 0.3 },
   ];
   const staticPages: MetadataRoute.Sitemap = (isMultiLocale ? supportedLocales : ['']).flatMap(
     (loc) => {
