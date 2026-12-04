@@ -183,7 +183,7 @@ export function ProductClientSection({
           {/* `relative` + `aspect-square` are layout-critical for next/image fill */}
           <div
             data-pdp-gallery
-            className="bg-secondary relative aspect-square overflow-hidden rounded-3xl border shadow-[0_28px_60px_-30px_hsl(var(--primary)/0.3)]"
+            className="relative aspect-square overflow-hidden rounded-2xl border-2 border-[#C9A227] bg-[#14204A] shadow-[0_28px_60px_-30px_rgba(14,23,53,0.55)]"
           >
             {mainImageUrl ? (
               <Image
@@ -211,10 +211,10 @@ export function ProductClientSection({
                   onClick={() => setSelectedImageIndex(idx)}
                   aria-pressed={selectedImageIndex === idx}
                   className={cn(
-                    'bg-secondary relative h-[4.5rem] w-[4.5rem] overflow-hidden rounded-lg border-2 transition-colors',
+                    'relative h-[4.5rem] w-[4.5rem] overflow-hidden rounded-lg bg-[#14204A] transition-colors',
                     selectedImageIndex === idx
-                      ? 'border-primary'
-                      : 'hover:border-border border-transparent'
+                      ? 'border-[3px] border-[#C9A227]'
+                      : 'border border-[#D9C58F] hover:border-[#C9A227]'
                   )}
                 >
                   <Image
@@ -235,13 +235,9 @@ export function ProductClientSection({
         <section className="max-w-xl">
           {/* Categories */}
           {product.categories && product.categories.length > 0 && (
-            <ul className="mb-3 flex flex-wrap gap-1.5">
-              {product.categories.map((cat) => (
-                <li key={cat.id} className="badge-soft">
-                  {cat.name}
-                </li>
-              ))}
-            </ul>
+            <p className="mb-2 text-[0.95rem] font-bold text-gold-ink">
+              {product.categories.map((cat) => cat.name).join(' · ')}
+            </p>
           )}
 
           {/* Brand */}
@@ -258,7 +254,9 @@ export function ProductClientSection({
             )}
 
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl">{product.name}</h1>
+          <h1 className="font-display text-3xl font-black text-primary sm:text-[2.6rem] sm:leading-tight">
+            {product.name}
+          </h1>
 
           {/* Tags */}
           {(product as unknown as { tags?: Array<{ id: string; name: string }> }).tags &&
@@ -274,7 +272,7 @@ export function ProductClientSection({
             )}
 
           {/* Price + stock */}
-          <div className="mt-5 flex flex-wrap items-center gap-4 border-b pb-6">
+          <div className="mt-5 flex flex-wrap items-center gap-4 border-b border-[#D9C58F] pb-6 [&_[data-size=lg]>span:first-child]:text-3xl [&_[data-size=lg]>span:first-child]:font-black [&_[data-size=lg]>span:first-child]:text-gold-ink">
             <PriceDisplay
               price={displayPrice.price}
               salePrice={displayPrice.salePrice ?? undefined}
@@ -409,8 +407,8 @@ export function ProductClientSection({
                 // `min-w-0 flex-1` + tighter padding below `sm`: quantity, this button and the
                 // square wishlist heart must stay on ONE row down to 320px (the text may wrap
                 // to two lines inside the fixed height rather than push the heart down).
-                'btn-primary btn-lg min-w-0 flex-1 whitespace-normal px-3 text-sm leading-tight sm:min-w-64 sm:flex-none sm:whitespace-nowrap sm:px-8 sm:text-base',
-                addedMessage && 'bg-primary/90'
+                'btn-gold btn-lg min-w-0 flex-1 whitespace-normal px-3 text-sm leading-tight sm:min-w-64 sm:flex-none sm:whitespace-nowrap sm:px-8 sm:text-base',
+                addedMessage && 'opacity-90'
               )}
             >
               <span className="hidden sm:inline-flex">

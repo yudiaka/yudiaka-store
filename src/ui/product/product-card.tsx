@@ -42,7 +42,7 @@ function VariantPriceRange({ product }: { product: Product }) {
   const { min, max, currency } = range;
 
   return (
-    <span className="text-foreground text-base font-semibold">
+    <span className="text-gold-ink text-lg font-black">
       {min === max
         ? (formatPrice(min, { currency }) as string)
         : `${formatPrice(min, { currency })} – ${formatPrice(max, { currency })}`}
@@ -135,7 +135,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <figure className="relative">
         <Link href={`/products/${slug}`} className="block" tabIndex={-1} aria-hidden="true">
           {/* `relative` + `aspect-square` are layout-critical for next/image fill */}
-          <div ref={imageWellRef} className="bg-secondary relative aspect-square overflow-hidden">
+          <div ref={imageWellRef} className="relative aspect-square overflow-hidden border-b-2 border-[#C9A227] bg-[#14204A]">
             {imageUrl ? (
               <>
                 <Image
@@ -193,7 +193,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         {/* Categories */}
         {product.categories && product.categories.length > 0 && (
-          <ul className="text-muted-foreground flex flex-wrap gap-1 text-xs">
+          <ul className="text-gold-ink flex flex-wrap gap-1 text-xs font-bold">
             {product.categories.slice(0, 2).map((cat, idx) => (
               <li key={cat.id}>
                 {idx > 0 && <span aria-hidden="true">· </span>}
@@ -204,10 +204,10 @@ export function ProductCard({ product, className }: ProductCardProps) {
         )}
 
         {/* Name — the card-covering link */}
-        <h3 className="text-foreground font-sans text-[15px] font-semibold leading-snug">
+        <h3 className="text-primary font-display text-lg font-bold leading-snug">
           <Link
             href={`/products/${slug}`}
-            className="hover:text-primary after:absolute after:inset-0 after:content-['']"
+            className="hover:text-gold-ink after:absolute after:inset-0 after:content-['']"
           >
             {product.name}
           </Link>
