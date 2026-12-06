@@ -35,7 +35,7 @@ type NavEntry =
   | { kind: 'group'; href: string; label: string; items: { href: string; label: string }[] };
 
 const linkCls =
-  'rounded-md py-1 text-[1.0625rem] font-bold text-gold transition-colors hover:text-[#F3DC8C]';
+  'rounded-md py-1 text-[1.0625rem] font-bold text-gold';
 
 export function SiteHeader({ header, storeName }: SiteHeaderProps) {
   const t = (staticMessages.judaica ?? {}) as Record<string, string>;
@@ -89,7 +89,7 @@ export function SiteHeader({ header, storeName }: SiteHeaderProps) {
 
             <HeaderMobileMenu className="group relative lg:hidden">
               <summary
-                className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-gold text-gold transition-colors hover:bg-secondary [&::-webkit-details-marker]:hidden"
+                className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-[#E6C565] bg-[#C9A227] text-[#0E1735] [&::-webkit-details-marker]:hidden"
                 aria-label={t.menu}
               >
                 <IconMenu size={20} />

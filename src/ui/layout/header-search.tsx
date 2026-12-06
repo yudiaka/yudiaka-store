@@ -151,8 +151,8 @@ export function HeaderSearch({ className }: HeaderSearchProps) {
           window.setTimeout(() => inputRef.current?.focus(), 0);
         }}
         className={cn(
-          'border-2 border-gold text-gold transition-colors hover:bg-[#C9A227] hover:text-[#0E1735] flex h-11 w-11 items-center justify-center rounded-full sm:hidden',
-          expanded && 'bg-[#C9A227] text-[#0E1735]'
+          'border-2 border-[#E6C565] bg-[#C9A227] text-[#0E1735] flex h-11 w-11 items-center justify-center rounded-full sm:hidden',
+          expanded && 'ring-2 ring-[#E6C565]'
         )}
       >
         {expanded ? <IconX size={20} /> : <IconSearch size={20} />}

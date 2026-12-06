@@ -27,7 +27,7 @@ export function HeaderAccount() {
     <Link
       href={href}
       aria-label={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold text-gold transition-colors hover:bg-[#C9A227] hover:text-[#0E1735]"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#E6C565] bg-[#C9A227] text-[#0E1735]"
     >
       <IconUser size={20} />
       <span className="sr-only">{label}</span>
