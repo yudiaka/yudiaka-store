@@ -36,7 +36,7 @@ export function HeaderWishlist({ hideOnMobile = false }: { hideOnMobile?: boolea
     <SmartLink
       href="/wishlist"
       aria-label={label}
-      className={`relative h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary ${
+      className={`relative h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-gold text-gold transition-colors hover:bg-[#C9A227] hover:text-[#0E1735] ${
         hideOnMobile ? 'hidden sm:inline-flex' : 'inline-flex'
       }`}
     >

@@ -32,7 +32,7 @@ export function HeaderCart() {
       id="cart-anchor"
       href="/cart"
       aria-label={label}
-      className="relative inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:opacity-90"
+      className="relative inline-flex h-11 items-center justify-center gap-2 rounded-full border-2 border-[#E6C565] bg-[#C9A227] px-4 text-base font-bold text-[#0E1735] shadow-[0_0_0_1px_rgba(201,162,39,0.35)] transition-colors hover:bg-[#D9B44A]"
     >
       <IconBag size={20} />
       <span aria-hidden="true">({itemCount > 99 ? '99+' : Math.max(itemCount, 0)})</span>
