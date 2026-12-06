@@ -10,6 +10,7 @@ import {
   Gift,
   Layers,
   Package,
+  Palette,
   ScrollText,
   Shirt,
   Sparkles,
@@ -38,6 +39,7 @@ const ICONS: Record<CatIcon, LucideIcon> = {
   tent: Tent,
   gift: Gift,
   layers: Layers,
+  palette: Palette,
 };
 
 /**

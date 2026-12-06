@@ -19,7 +19,8 @@ export type CatIcon =
   | 'apple'
   | 'tent'
   | 'gift'
-  | 'layers';
+  | 'layers'
+  | 'palette';
 
 export interface CatLink {
   slug: string;
@@ -43,6 +44,7 @@ export const CATEGORY_GROUPS: CatGroup[] = [
     navKey: 'groupCreations',
     items: [
       { slug: 'parchment', labelKey: 'catParchment', icon: 'scroll' },
+      { slug: 'paintings', labelKey: 'catPaintings', icon: 'palette' },
       { slug: 'concrete', labelKey: 'catConcrete', icon: 'box' },
       { slug: 'judaica', labelKey: 'catJudaica', icon: 'wine' },
     ],
@@ -87,7 +89,9 @@ export const CATEGORY_GROUPS: CatGroup[] = [
 /** Top-level links shown flat in the header, before the dropdown groups. */
 export const FLAT_NAV: { href: string; labelKey: string }[] = [
   { href: '/', labelKey: 'navHome' },
+  { href: '/products', labelKey: 'navShop' },
   { href: categoryHref('parchment'), labelKey: 'navParchment' },
+  { href: categoryHref('paintings'), labelKey: 'navPaintings' },
   { href: categoryHref('concrete'), labelKey: 'navConcrete' },
   { href: categoryHref('judaica'), labelKey: 'navJudaica' },
 ];

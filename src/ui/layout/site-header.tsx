@@ -3,9 +3,10 @@
  * start, round gold-outlined actions at the end, and the category menu on its
  * own row underneath (desktop) or in a drawer (mobile).
  *
- * The menu comes from the merchant's dashboard (Sell → Content → Header) when
- * one is configured; otherwise it falls back to the store's category map in
- * `judaica-nav.ts`. `.chrome-navy` re-points the colour tokens inside the
+ * The menu is always the store's category map in `judaica-nav.ts`, so shoppers
+ * can browse by category. The dashboard header's own nav items (Sell → Content
+ * → Header) are ignored here: the default seeded menu there (shop/blog/contact)
+ * would otherwise hide every category. Logo and CTA still come from it. `.chrome-navy` re-points the colour tokens inside the
  * header, so the shared action islands (search, account, wishlist, cart)
  * render light-on-navy without forks.
  */
@@ -43,24 +44,16 @@ export function SiteHeader({ header, storeName }: SiteHeaderProps) {
   const cta = data?.cta;
   const brandLabel = logo?.alt || storeName || 'Store';
 
-  const merchantNav = data?.navItems ?? [];
-  const nav: NavEntry[] =
-    merchantNav.length > 0
-      ? merchantNav.map((item) => ({
-          kind: 'link' as const,
-          href: resolveNavUrl(item.url),
-          label: item.label,
-        }))
-      : [
-          ...FLAT_NAV.map((l) => ({ kind: 'link' as const, href: l.href, label: t[l.labelKey] })),
-          ...CATEGORY_GROUPS.filter((g) => g.slug !== 'creations').map((g) => ({
-            kind: 'group' as const,
-            href: categoryHref(g.slug),
-            label: t[g.navKey],
-            items: g.items.map((i) => ({ href: categoryHref(i.slug), label: t[i.labelKey] })),
-          })),
-          { kind: 'link' as const, href: '/contact', label: t.navContact },
-        ];
+  const nav: NavEntry[] = [
+    ...FLAT_NAV.map((l) => ({ kind: 'link' as const, href: l.href, label: t[l.labelKey] })),
+    ...CATEGORY_GROUPS.filter((g) => g.slug !== 'creations').map((g) => ({
+      kind: 'group' as const,
+      href: categoryHref(g.slug),
+      label: t[g.navKey],
+      items: g.items.map((i) => ({ href: categoryHref(i.slug), label: t[i.labelKey] })),
+    })),
+    { kind: 'link' as const, href: '/contact', label: t.navContact },
+  ];
 
   return (
     <header className="chrome-navy wash-navy sticky top-0 z-40 border-b-2 border-gold text-foreground">
