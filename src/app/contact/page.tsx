@@ -229,7 +229,7 @@ export default function ContactPage() {
             aria-hidden="true"
             className="pointer-events-none absolute -start-[10000px] h-0 w-0 overflow-hidden"
           >
-            <label htmlFor="contact-honeypot">Leave this field empty</label>
+            <label htmlFor="contact-honeypot">נא להשאיר שדה זה ריק</label>
             <input
               id="contact-honeypot"
               type="text"

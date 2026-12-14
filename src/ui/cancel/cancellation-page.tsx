@@ -218,7 +218,7 @@ export function CancellationPage() {
               aria-hidden="true"
               className="pointer-events-none absolute -start-[10000px] h-0 w-0 overflow-hidden"
             >
-              <label htmlFor="cancel-honeypot">Leave this field empty</label>
+              <label htmlFor="cancel-honeypot">נא להשאיר שדה זה ריק</label>
               <input
                 id="cancel-honeypot"
                 type="text"
