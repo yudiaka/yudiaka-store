@@ -30,21 +30,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
     const storeInfo = await (await getServerClient(locale)).getStoreInfo();
     const description = buildMetaDescription(storeInfo.metaDescription) || undefined;
+    // Keyword-bearing home title: the store name alone told Google nothing about what is sold here.
+    const homeTitle = ` | מזמור לתודה ויצירות יודאיקה על קלף בעבודת יד`;
     return {
-      title: storeInfo.name,
+      title: { absolute: homeTitle },
       description,
       alternates: { canonical: localePath(locale, '/') },
       // `openGraph` replaces the layout's object wholesale rather than merging
       // into it, so `siteName` has to be repeated or the tag disappears.
       openGraph: {
-        title: storeInfo.name,
+        title: homeTitle,
         description,
         siteName: storeInfo.name,
         type: 'website',
       },
       twitter: {
         card: 'summary_large_image',
-        title: storeInfo.name,
+        title: homeTitle,
         description,
       },
     };

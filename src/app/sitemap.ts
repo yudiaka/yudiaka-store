@@ -59,6 +59,46 @@ function taxonomySitemapEntries(
 }
 
 /**
+ * URLs of the category pages that hold at least one product, directly or in a sub-category.
+ * Null when the counts cannot be read, so the caller falls back to listing every category.
+ */
+async function nonEmptyCategoryPaths(
+  client: Awaited<ReturnType<typeof getServerClient>>,
+  baseUrl: string
+): Promise<Set<string> | null> {
+  try {
+    const { categories } = await client.getCategories();
+    type Node = (typeof categories)[number];
+    const counts = new Map<string, number>();
+    const all: Node[] = [];
+    const walk = (nodes: Node[]) => {
+      for (const node of nodes) {
+        all.push(node);
+        walk(node.children ?? []);
+      }
+    };
+    walk(categories);
+    await Promise.all(
+      all.map(async (node) => {
+        if (!node.slug) return;
+        const detail = await client.getCategoryBySlug(node.slug).catch(() => null);
+        counts.set(node.slug, detail?.productCount ?? 0);
+      })
+    );
+    const hasProducts = (node: Node): boolean =>
+      (node.slug ? (counts.get(node.slug) ?? 0) > 0 : false) ||
+      (node.children ?? []).some(hasProducts);
+    const urls = new Set<string>();
+    for (const node of all) {
+      if (node.slug && hasProducts(node)) urls.add(`${baseUrl}/category/${node.slug}`);
+    }
+    return urls;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Storefront sitemap: static pages + every published product, category,
  * brand, tag, blog post, and merchant-authored content page.
  *
@@ -77,7 +117,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const storeInfo = await client.getStoreInfo().catch(() => null);
   const supportedLocales = storeInfo?.i18n?.supportedLocales ?? [];
   const defaultLoc = storeInfo?.i18n?.defaultLocale ?? storeInfo?.language ?? '';
-  const isMultiLocale = supportedLocales.length > 1;
+  // Only the Hebrew (default-language) URLs are listed. The other storefront languages serve the same Hebrew
+  // product texts (nothing is translated), so listing them handed Google hundreds of duplicate pages.
+  void supportedLocales;
+  const isMultiLocale = false;
   const locales = isMultiLocale ? supportedLocales : undefined;
 
   // Indexable static routes. Cart/checkout/account/login are noindex — never
@@ -161,10 +204,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .catch(() => []),
     ]);
 
+  // Leave out categories that have no products (in themselves or below them): an empty listing page is thin
+  // content that dilutes the pages that do sell something.
+  const nonEmptyCategoryUrls = await nonEmptyCategoryPaths(client, baseUrl);
+  const listedCategoryPages = nonEmptyCategoryUrls
+    ? categoryPages.filter((entry) => nonEmptyCategoryUrls.has(entry.url))
+    : categoryPages;
+
   return [
     ...staticPages,
     ...productPages,
-    ...categoryPages,
+    ...listedCategoryPages,
     ...brandPages,
     ...tagPages,
     ...blogPages,
