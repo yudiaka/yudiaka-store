@@ -12,7 +12,8 @@ import { messages as staticMessages } from '@/i18n';
 import { IconSocial } from '@/ui/shared/icons';
 import { resolveNavUrl } from '@/ui/layout/nav-url';
 import { NewsletterSignup } from '@/ui/layout/newsletter-signup';
-import { WhatsAppButton, WHATSAPP_NUMBER } from '@/ui/layout/whatsapp-button';
+import { WhatsAppButton } from '@/ui/layout/whatsapp-button';
+import { WHATSAPP_NUMBER } from '@/ui/layout/whatsapp-number';
 
 interface SiteFooterProps {
   footer: Content<'FOOTER'> | null;

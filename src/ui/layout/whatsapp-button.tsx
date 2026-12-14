@@ -4,8 +4,7 @@ import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import { useTranslations } from '@/core/lib/translations';
 
-/** wa.me number, international format without "+". */
-export const WHATSAPP_NUMBER = '972527665466';
+import { WHATSAPP_NUMBER } from '@/ui/layout/whatsapp-number';
 
 /**
  * Floating WhatsApp button (bottom-start). Hidden on the cart and checkout
