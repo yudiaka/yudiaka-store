@@ -64,51 +64,58 @@ function Block({ block }: { block: LegalBlock }) {
 
 export function LegalPage({
   doc,
-  englishTitle,
+  englishDoc,
   locale,
 }: {
   doc: LegalDoc;
-  englishTitle?: string;
-  /** The page language (from the route). English shows a short English notice above the Hebrew text. */
+  /** The English translation, shown on /en pages. The Hebrew `doc` stays the binding version. */
+  englishDoc?: LegalDoc;
+  /** The page language (from the route). */
   locale?: string;
 }) {
-  const isEnglish = locale === 'en';
-  // One <h1> per page: on the English page the English title is the h1 and the Hebrew title steps down.
-  const TitleTag = isEnglish ? 'h2' : 'h1';
+  const isEnglish = locale === 'en' && !!englishDoc;
+  const shown = isEnglish && englishDoc ? englishDoc : doc;
   return (
-    <div className="container-narrow max-w-3xl py-12">
-      {isEnglish && (
-        <div dir="ltr" lang="en" className="mb-8 rounded-lg border border-[#C9A227] bg-[#FBF6E6] p-5 text-[#14204A]">
-          {englishTitle && <h1 className="font-display text-primary mb-2 text-2xl font-bold">{englishTitle}</h1>}
-          <p className="leading-7">
-            This document is published in Hebrew, and the Hebrew text below is the binding version. If you have
-            any question about it, please <SmartLink href="/contact" className={linkCls}>contact us</SmartLink> and
-            we will gladly explain it in English.
-          </p>
-        </div>
-      )}
-      <div dir="rtl" lang="he">
+    <div className="container-narrow max-w-3xl py-12" dir={isEnglish ? 'ltr' : 'rtl'} lang={isEnglish ? 'en' : 'he'}>
       <header className="mb-8 border-b-2 border-[#C9A227] pb-6 text-center">
-        <TitleTag className="font-display text-primary text-3xl font-black sm:text-4xl">{doc.title}</TitleTag>
-        {doc.updated && (
-          <p className="text-muted-foreground mt-2 text-sm">עודכן לאחרונה: {doc.updated}</p>
+        <h1 className="font-display text-primary text-3xl font-black sm:text-4xl">{shown.title}</h1>
+        {shown.updated && (
+          <p className="text-muted-foreground mt-2 text-sm">
+            {isEnglish ? 'Last updated' : 'עודכן לאחרונה'}: {shown.updated}
+          </p>
         )}
       </header>
 
+      {isEnglish && (
+        <div className="mb-8 rounded-lg border border-[#C9A227] bg-[#FBF6E6] p-5 text-[#14204A]">
+          <p className="leading-7">
+            This is an English translation provided for convenience. The{' '}
+            {/* The Hebrew page lives at the same path without /en, so a plain anchor (SmartLink would add /en). */}
+            {/* eslint-disable-next-line no-restricted-syntax */}
+            <a href={`/${doc.slug}`} hrefLang="he" className={linkCls}>
+              Hebrew version
+            </a>{' '}
+            is the binding text, and it prevails in case of any difference. If you have a question, please{' '}
+            <SmartLink href="/contact" className={linkCls}>
+              contact us
+            </SmartLink>
+            .
+          </p>
+        </div>
+      )}
+
       <article className="space-y-8 text-base text-[#14204A]">
-        {doc.intro && (
+        {shown.intro && (
           <div className="space-y-3">
-            {doc.intro.map((b, idx) => (
+            {shown.intro.map((b, idx) => (
               <Block key={idx} block={b} />
             ))}
           </div>
         )}
-        {doc.sections.map((section, idx) => (
+        {shown.sections.map((section, idx) => (
           <section key={idx} className="space-y-3">
             {section.heading && (
-              <h2 className="font-display text-primary text-xl font-bold sm:text-2xl">
-                {section.heading}
-              </h2>
+              <h2 className="font-display text-primary text-xl font-bold sm:text-2xl">{section.heading}</h2>
             )}
             {section.blocks.map((b, bIdx) => (
               <Block key={bIdx} block={b} />
@@ -116,7 +123,6 @@ export function LegalPage({
           </section>
         ))}
       </article>
-      </div>
     </div>
   );
 }
