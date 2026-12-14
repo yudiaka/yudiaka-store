@@ -117,9 +117,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const storeInfo = await client.getStoreInfo().catch(() => null);
   const supportedLocales = storeInfo?.i18n?.supportedLocales ?? [];
   const defaultLoc = storeInfo?.i18n?.defaultLocale ?? storeInfo?.language ?? '';
-  // Hebrew (default) and English only: those are the languages the catalog is translated into. Any other
-  // storefront language would serve untranslated Hebrew texts, i.e. duplicate pages, so it is never listed.
-  const SITEMAP_LOCALES = ['he', 'en'];
+  // This storefront has no /<locale>/ routes (no [locale] segment), so every non-default language URL is a 404.
+  // List only the default language until locale routing exists; add a code here once its pages really serve.
+  const SITEMAP_LOCALES: string[] = [];
   const listedLocales = supportedLocales.filter((loc) => loc === defaultLoc || SITEMAP_LOCALES.includes(loc));
   const isMultiLocale = listedLocales.length > 1;
   const locales = isMultiLocale ? listedLocales : undefined;
