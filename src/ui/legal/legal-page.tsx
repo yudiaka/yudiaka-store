@@ -62,11 +62,34 @@ function Block({ block }: { block: LegalBlock }) {
   );
 }
 
-export function LegalPage({ doc }: { doc: LegalDoc }) {
+export function LegalPage({
+  doc,
+  englishTitle,
+  locale,
+}: {
+  doc: LegalDoc;
+  englishTitle?: string;
+  /** The page language (from the route). English shows a short English notice above the Hebrew text. */
+  locale?: string;
+}) {
+  const isEnglish = locale === 'en';
+  // One <h1> per page: on the English page the English title is the h1 and the Hebrew title steps down.
+  const TitleTag = isEnglish ? 'h2' : 'h1';
   return (
     <div className="container-narrow max-w-3xl py-12">
+      {isEnglish && (
+        <div dir="ltr" lang="en" className="mb-8 rounded-lg border border-[#C9A227] bg-[#FBF6E6] p-5 text-[#14204A]">
+          {englishTitle && <h1 className="font-display text-primary mb-2 text-2xl font-bold">{englishTitle}</h1>}
+          <p className="leading-7">
+            This document is published in Hebrew, and the Hebrew text below is the binding version. If you have
+            any question about it, please <SmartLink href="/contact" className={linkCls}>contact us</SmartLink> and
+            we will gladly explain it in English.
+          </p>
+        </div>
+      )}
+      <div dir="rtl" lang="he">
       <header className="mb-8 border-b-2 border-[#C9A227] pb-6 text-center">
-        <h1 className="font-display text-primary text-3xl font-black sm:text-4xl">{doc.title}</h1>
+        <TitleTag className="font-display text-primary text-3xl font-black sm:text-4xl">{doc.title}</TitleTag>
         {doc.updated && (
           <p className="text-muted-foreground mt-2 text-sm">עודכן לאחרונה: {doc.updated}</p>
         )}
@@ -93,6 +116,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           </section>
         ))}
       </article>
+      </div>
     </div>
   );
 }

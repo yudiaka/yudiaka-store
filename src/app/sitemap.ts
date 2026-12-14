@@ -119,7 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const defaultLoc = storeInfo?.i18n?.defaultLocale ?? storeInfo?.language ?? '';
   // This storefront has no /<locale>/ routes (no [locale] segment), so every non-default language URL is a 404.
   // List only the default language until locale routing exists; add a code here once its pages really serve.
-  const SITEMAP_LOCALES: string[] = [];
+  const SITEMAP_LOCALES: string[] = ['en'];
   const listedLocales = supportedLocales.filter((loc) => loc === defaultLoc || SITEMAP_LOCALES.includes(loc));
   const isMultiLocale = listedLocales.length > 1;
   const locales = isMultiLocale ? listedLocales : undefined;

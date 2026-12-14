@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/core/lib/request-locale';
 import { notFound } from 'next/navigation';
 import { Link } from '@/core/lib/navigation';
 import type { PublicMetafieldDefinition } from 'brainerce';
@@ -33,7 +34,9 @@ type Props = {
 // canonicalizes to the plain listing. The locale prefix is added only for a
 // non-default locale; the middleware 308-redirects `/{default}/x` to `/x`.
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const state = readListingUrlState(paramSourceFromObject(await searchParams));
   const seo = await getServerNamespace('seo', locale);
   const title = seo.products ?? '';
@@ -74,7 +77,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
  * does not answer.
  */
 export default async function ProductsPage({ params, searchParams }: Props) {
-  const { locale } = await params;
+  await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const query = await searchParams;
   const state = readListingUrlState(paramSourceFromObject(query));
 

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/core/lib/request-locale';
 import { Suspense } from 'react';
 import { getServerClient } from '@/core/lib/brainerce.server';
 import { getRegionId } from '@/core/lib/region.server';
 import { HOME_FEATURED_LIMIT } from '@/core/lib/listing-query';
-import { localePath } from '@/core/lib/locale-path';
+import { localizedAlternates } from '@/core/lib/localized-metadata';
 import { buildMetaDescription } from '@/core/lib/seo';
 import { OrganizationJsonLd } from '@/components/seo/organization-json-ld';
 import { getCanonicalSiteUrl } from '@/core/lib/site-url';
@@ -27,15 +28,20 @@ type Props = { params: Promise<{ locale?: string }> };
 // FAQ, the blog and every other page were duplicates of the homepage.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
-    const { locale } = await params;
+    await params;
+    // The page language comes from the URL (/en/... → English), resolved by the middleware.
+    const locale: string = await getRequestLocale();
     const storeInfo = await (await getServerClient(locale)).getStoreInfo();
     const description = buildMetaDescription(storeInfo.metaDescription) || undefined;
     // Keyword-bearing home title: the store name alone told Google nothing about what is sold here.
-    const homeTitle = ` | מזמור לתודה ויצירות יודאיקה על קלף בעבודת יד`;
+    const homeTitle =
+      locale === 'en'
+        ? `${storeInfo.name} | Handmade Judaica on Parchment – Mizmor LeToda and More`
+        : `${storeInfo.name} | מזמור לתודה ויצירות יודאיקה על קלף בעבודת יד`;
     return {
       title: { absolute: homeTitle },
       description,
-      alternates: { canonical: localePath(locale, '/') },
+      alternates: (await localizedAlternates('/')).alternates,
       // `openGraph` replaces the layout's object wholesale rather than merging
       // into it, so `siteName` has to be repeated or the tag disappears.
       openGraph: {
@@ -56,7 +62,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function HomePage({ params }: Props) {
-  const { locale } = await params;
+  await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   // Fetch store info server-side so the JSON-LD is in the initial HTML —
   // crawlers and AI Overviews see it without needing to execute JavaScript.
   // Failure here is non-fatal: the client component re-fetches via the

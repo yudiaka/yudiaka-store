@@ -15,6 +15,7 @@
  * Security: always pass blog content through sanitizeHtml before dangerouslySetInnerHTML.
  */
 import * as React from 'react';
+import { getRequestLocale } from '@/core/lib/request-locale';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Link } from '@/core/lib/navigation';
@@ -34,7 +35,9 @@ type PageProps = {
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { locale, slug: rawSlug } = await params;
+  const { slug: rawSlug } = await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const slug = decodeSlug(rawSlug);
   const [post, storeInfo] = await Promise.all([
     getBlogPostOnce(locale, slug).catch(() => null),
@@ -88,7 +91,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
-  const { locale, slug: rawSlug } = await params;
+  const { slug: rawSlug } = await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const slug = decodeSlug(rawSlug);
   const client = await getServerClient(locale);
   const [post, storeInfo] = await Promise.all([

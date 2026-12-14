@@ -16,7 +16,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getServerClient } from '@/core/lib/brainerce.server';
-import { localePath } from '@/core/lib/locale-path';
+import { localizedAlternates } from '@/core/lib/localized-metadata';
 import { sanitizeHtml } from '@/core/lib/sanitize';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { decodeSlug } from '@/core/lib/utils';
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: seo.description,
     // Canonical per page: the root layout no longer sets one, and the one it
     // used to set named the homepage as the canonical of every page without its own.
-    alternates: { canonical: localePath(undefined, `/pages/${slug}`) },
+    alternates: (await localizedAlternates(`/pages/${slug}`)).alternates,
     openGraph: seo.ogImage ? { images: [{ url: seo.ogImage }] } : undefined,
   };
 }

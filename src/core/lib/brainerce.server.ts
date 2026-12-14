@@ -4,6 +4,8 @@ import { SALES_CHANNEL_ID } from '@/core/lib/brainerce';
 import { pickPublicStoreInfo, type PublicStoreInfo } from '@/core/lib/store-info';
 import { getRequestOrigin } from '@/core/lib/site-url';
 import { installHostedReadCache } from '@/core/lib/hosted-read-cache';
+import { getRequestLocale } from '@/core/lib/request-locale';
+import { defaultLocale } from '@/i18n';
 
 /**
  * SERVER-ONLY half of the SDK wiring. Kept apart from `brainerce.ts` on
@@ -58,8 +60,10 @@ export async function getServerClient(locale?: string): Promise<BrainerceClient>
     origin: await getRequestOrigin(),
     ...SERVER_CATALOG_CACHE,
   });
-  if (locale) {
-    client.setLocale(locale);
+  // No explicit language: the request's (English under /en). Hebrew is the store default, so it needs no override.
+  const effective = locale ?? (await getRequestLocale());
+  if (effective && effective !== defaultLocale) {
+    client.setLocale(effective);
   }
   return client;
 }

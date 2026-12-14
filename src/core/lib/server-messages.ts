@@ -1,17 +1,16 @@
-import { messages } from '@/i18n';
+import { getMessages, messages } from '@/i18n';
+import { getRequestLocale } from '@/core/lib/request-locale';
 
 /**
- * One message namespace for a SERVER component. Single-language storefront: the
- * one message file is the answer for every request. Same signature as the
- * multi-language build so callers do not branch.
+ * One message namespace for a SERVER component, in the request language (or `locale` when given).
+ * A key missing in English falls back to the Hebrew string.
  */
 export async function getServerNamespace(
   namespace: string,
-  _locale?: string
+  locale?: string
 ): Promise<Record<string, string>> {
-  return ((messages as Record<string, Record<string, string>>)[namespace] ?? {}) as Record<
-    string,
-    string
-  >;
+  const loc = locale ?? (await getRequestLocale());
+  const base = ((messages as Record<string, Record<string, string>>)[namespace] ?? {}) as Record<string, string>;
+  const local = ((getMessages(loc) as Record<string, Record<string, string>>)[namespace] ?? {}) as Record<string, string>;
+  return { ...base, ...local };
 }
-

@@ -1,7 +1,8 @@
 'use client';
 
 import { Suspense, useEffect, useState, useCallback, useRef } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/core/lib/navigation';
 import { CdnImage as Image } from '@/ui/shared/cdn-image';
 import { Link } from '@/core/lib/navigation';
 import type {

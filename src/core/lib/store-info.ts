@@ -1,4 +1,5 @@
 import type { StoreInfo } from 'brainerce';
+import { locales as APP_LOCALES } from '@/i18n';
 
 /**
  * The subset of {@link StoreInfo} that is safe to serialize into the
@@ -106,7 +107,16 @@ export function pickPublicStoreInfo(raw: StoreInfo): PublicStoreInfo {
     requireEmailVerification: raw.requireEmailVerification,
     requireBirthday: raw.requireBirthday,
     upsell: raw.upsell,
-    i18n: raw.i18n,
+    // Only the languages this storefront actually serves (he + en). The store may list more, but
+    // /es, /fr ... have no pages, so hreflang tags and the sitemap must never name them.
+    i18n: raw.i18n
+      ? {
+          ...raw.i18n,
+          supportedLocales: (raw.i18n.supportedLocales ?? []).filter((l: string) =>
+            (APP_LOCALES as readonly string[]).includes(l)
+          ),
+        }
+      : raw.i18n,
     shipping: raw.shipping,
     tracking: raw.tracking,
     seo: raw.seo,

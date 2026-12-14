@@ -1,10 +1,11 @@
 import type { Product } from 'brainerce';
-import { defaultLocale, messages } from '@/i18n';
+import { defaultLocale } from '@/i18n';
+import { getServerNamespace } from '@/core/lib/server-messages';
 
 type FaqStrings = Record<string, string>;
 
-async function getFaqStrings(_locale: string): Promise<FaqStrings> {
-  return ((messages as Record<string, unknown>).faq ?? {}) as FaqStrings;
+async function getFaqStrings(locale: string | undefined): Promise<FaqStrings> {
+  return getServerNamespace('faq', locale);
 }
 
 interface ProductFaqSectionProps {

@@ -3,7 +3,8 @@ import { getServerClient } from '@/core/lib/brainerce.server';
 import { isReviewsDisabledError } from '@/core/lib/reviews-disabled';
 import { CdnImage } from '@/ui/shared/cdn-image';
 
-import { messages as staticMessages, defaultLocale } from '@/i18n';
+import { defaultLocale } from '@/i18n';
+import { getServerNamespace } from '@/core/lib/server-messages';
 
 import { ReviewForm } from './review-form';
 import { IconStar } from '@/ui/shared/icons';
@@ -13,9 +14,9 @@ import { IconStar } from '@/ui/shared/icons';
 // from the `reviews` namespace in messages/, keyed by the store locale.
 type ReviewStrings = Record<string, string>;
 
-async function getReviewStrings(locale: string): Promise<ReviewStrings> {
+async function getReviewStrings(locale: string | undefined): Promise<ReviewStrings> {
 
-  return (staticMessages.reviews ?? {}) as ReviewStrings;
+  return getServerNamespace('reviews', locale);
 
 }
 

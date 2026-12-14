@@ -111,17 +111,37 @@ export function middleware(request: NextRequest) {
   }
 
   const nonce = generateNonce();
+
+  // Languages: Hebrew is unprefixed, English lives under /en. `/he/...` is the redundant
+  // spelling of the default language and redirects to the clean URL.
+  if (pathname === '/he' || pathname.startsWith('/he/')) {
+    const clean = request.nextUrl.clone();
+    clean.pathname = pathname.slice(3) || '/';
+    return applyCspHeaders(NextResponse.redirect(clean, 308), nonce);
+  }
+  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const locale = isEnglish ? 'en' : 'he';
+  const routePath = isEnglish ? pathname.slice(3) || '/' : pathname;
+
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('x-locale', locale);
 
-  const isProtected = PROTECTED_PATHS.some((p) => pathname.startsWith(p));
-
+  const isProtected = PROTECTED_PATHS.some((p) => routePath.startsWith(p));
   if (isProtected) {
     const token = request.cookies.get(TOKEN_COOKIE);
     if (!token?.value) {
-      const loginUrl = new URL('/login', request.url);
+      const loginUrl = new URL(isEnglish ? '/en/login' : '/login', request.url);
       return applyCspHeaders(NextResponse.redirect(loginUrl), nonce);
     }
+  }
+
+  if (isEnglish) {
+    const target = request.nextUrl.clone();
+    target.pathname = routePath;
+    const rewritten = NextResponse.rewrite(target, { request: { headers: requestHeaders } });
+    rewritten.headers.set('Content-Language', 'en');
+    return applyCspHeaders(rewritten, nonce);
   }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });

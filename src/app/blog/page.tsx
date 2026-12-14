@@ -13,6 +13,7 @@
  * `locale === 'he'` ternary, which gave every third language English.
  */
 import * as React from 'react';
+import { getRequestLocale } from '@/core/lib/request-locale';
 import type { Metadata } from 'next';
 import { Link } from '@/core/lib/navigation';
 import { CdnImage as Image } from '@/ui/shared/cdn-image';
@@ -45,7 +46,9 @@ function blogHref(
 // page used to tell Google it was a duplicate of the homepage. Each page of the
 // list is its own canonical (`?page=2` is not a copy of page 1).
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
-  const { locale } = await params;
+  await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const { category, tag, page: pageParam } = await searchParams;
   const seo = await getServerNamespace('seo', locale);
   return {
@@ -58,7 +61,9 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 }
 
 export default async function BlogListPage({ params, searchParams }: PageProps) {
-  const { locale } = await params;
+  await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const { category, tag, page: pageParam } = await searchParams;
   const page = Number(pageParam ?? '1') || 1;
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/core/lib/request-locale';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { BrainerceError } from 'brainerce';
 import { getServerClient, fetchStoreInfo, getBrandBySlugOnce } from '@/core/lib/brainerce.server';
@@ -22,7 +23,9 @@ type Props = {
  * read + one listing read.
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug: rawSlug, locale } = await params;
+  const { slug: rawSlug } = await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const slug = decodeSlug(rawSlug);
   try {
     const [brand, storeInfo] = await Promise.all([
@@ -89,7 +92,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BrandPage({ params }: Props) {
-  const { slug: rawSlug, locale } = await params;
+  const { slug: rawSlug } = await params;
+  // The page language comes from the URL (/en/... → English), resolved by the middleware.
+  const locale: string = await getRequestLocale();
   const slug = decodeSlug(rawSlug);
   const client = await getServerClient(locale);
 

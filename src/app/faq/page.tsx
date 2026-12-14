@@ -12,7 +12,7 @@ import * as React from 'react';
 import type { Metadata } from 'next';
 
 import { getServerClient } from '@/core/lib/brainerce.server';
-import { localePath } from '@/core/lib/locale-path';
+import { localizedAlternates } from '@/core/lib/localized-metadata';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { FaqSection } from '@/ui/layout/faq-section';
 
@@ -20,13 +20,14 @@ import { FaqSection } from '@/ui/layout/faq-section';
 // layout-level canonical is inherited by every page without its own, and this
 // page used to tell Google it was a duplicate of the homepage.
 export async function generateMetadata(): Promise<Metadata> {
-  const [faq, strings] = await Promise.all([
+  const [faq, strings, { alternates }] = await Promise.all([
     (await getServerClient()).content.faq.get('main').catch(() => null),
     getServerNamespace('faq'),
+    localizedAlternates('/faq'),
   ]);
   return {
     title: faq?.name ?? strings.title ?? '',
-    alternates: { canonical: localePath(undefined, '/faq') },
+    alternates,
   };
 }
 

@@ -30,6 +30,8 @@
                   "!@/core/lib/tracking",
                   "!@/core/lib/sanitize-html",
                   "!@/core/lib/sdk-compat",
+                  "!@/core/lib/server-messages",
+                  "!@/core/lib/request-locale",
                   "!@/core/lib/translations",
                   "!@/core/lib/use-currency",
                   "!@/core/lib/utils"

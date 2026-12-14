@@ -13,13 +13,14 @@
 import * as React from 'react';
 import { Link, SmartLink } from '@/core/lib/navigation';
 import type { Content } from 'brainerce';
-import { messages as staticMessages } from '@/i18n';
+import { getServerNamespace } from '@/core/lib/server-messages';
 import { HeaderAccount } from './header-account';
 import { HeaderCart } from './header-cart';
 import { HeaderWishlist, HeaderWishlistMenuItem } from './header-wishlist';
 import { HeaderMobileMenu } from './header-mobile-menu';
 import { HeaderSearch } from './header-search';
 import { RegionSwitcher } from '@/ui/layout/region-switcher';
+import { LanguageSwitcher } from '@/ui/layout/language-switcher';
 import { IconMenu } from '@/ui/shared/icons';
 import { ChevronDown } from 'lucide-react';
 import { resolveNavUrl } from '@/ui/layout/nav-url';
@@ -37,8 +38,8 @@ type NavEntry =
 const linkCls =
   'rounded-md py-1 text-[1.0625rem] font-bold text-gold';
 
-export function SiteHeader({ header, storeName }: SiteHeaderProps) {
-  const t = (staticMessages.judaica ?? {}) as Record<string, string>;
+export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
+  const t = await getServerNamespace('judaica');
   const data = header?.data;
   const logo = data?.logo;
   const cta = data?.cta;
@@ -83,6 +84,9 @@ export function SiteHeader({ header, storeName }: SiteHeaderProps) {
             <div className="hidden sm:contents">
               <RegionSwitcher />
             </div>
+            <React.Suspense fallback={null}>
+              <LanguageSwitcher />
+            </React.Suspense>
             <HeaderAccount />
             <HeaderWishlist hideOnMobile />
             <HeaderCart />

@@ -1,13 +1,52 @@
 
-/* Single-language store — re-export Next.js navigation as-is */
+/* Two-language store: every internal link and navigation gets the current language prefix (`/en` for English). */
 'use client';
 
 import NextLink from 'next/link';
-import { usePathname } from 'next/navigation';
-import type { ComponentProps } from 'react';
+import { usePathname, useRouter as useNextRouter } from 'next/navigation';
+import { forwardRef, useMemo, type ComponentProps } from 'react';
+import { defaultLocale } from '@/i18n';
+import { useLocale } from '@/core/providers/locale-provider';
 
-export { default as Link } from 'next/link';
-export { useRouter } from 'next/navigation';
+/** `/foo` → `/en/foo` on an English page; unchanged on a Hebrew page, for external URLs and for already-prefixed paths. */
+export function withLocale(href: string, locale: string): string {
+  if (locale === defaultLocale) return href;
+  if (!href.startsWith('/') || href.startsWith('//')) return href;
+  if (href === `/${locale}` || href.startsWith(`/${locale}/`) || href.startsWith(`/${locale}?`)) return href;
+  return href === '/' ? `/${locale}` : `/${locale}${href}`;
+}
+
+type NextLinkProps = ComponentProps<typeof NextLink>;
+
+/** Locale-aware `next/link`. */
+export const Link = forwardRef<HTMLAnchorElement, NextLinkProps>(function Link({ href, ...rest }, ref) {
+  const locale = useLocale();
+  const localized =
+    typeof href === 'string'
+      ? withLocale(href, locale)
+      : href && typeof href === 'object' && typeof href.pathname === 'string'
+        ? { ...href, pathname: withLocale(href.pathname, locale) }
+        : href;
+  return <NextLink ref={ref} href={localized} {...rest} />;
+});
+
+/** Locale-aware router: push/replace/prefetch add the current language prefix. */
+export function useRouter() {
+  const router = useNextRouter();
+  const locale = useLocale();
+  return useMemo(
+    () => ({
+      ...router,
+      push: (href: string, options?: Parameters<typeof router.push>[1]) =>
+        router.push(withLocale(href, locale), options),
+      replace: (href: string, options?: Parameters<typeof router.replace>[1]) =>
+        router.replace(withLocale(href, locale), options),
+      prefetch: (href: string, options?: Parameters<typeof router.prefetch>[1]) =>
+        router.prefetch(withLocale(href, locale), options),
+    }),
+    [router, locale]
+  );
+}
 
 /** Is this href a path on THIS site? Exactly one leading slash (see the multi-language build). */
 function isInternalHref(href: string): boolean {
@@ -37,13 +76,14 @@ export type SmartLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
  * The lint rule in `.eslintrc.json` enforces it.
  */
 export function SmartLink({ href, prefetch, replace, scroll, rel, ...rest }: SmartLinkProps) {
+  const locale = useLocale();
   const opensNewTab = rest.target === '_blank';
   const safeRel = rel ?? (opensNewTab ? 'noopener noreferrer' : undefined);
 
   if (isInternalHref(href) && !opensNewTab) {
     return (
       <NextLink
-        href={href}
+        href={withLocale(href, locale)}
         prefetch={prefetch}
         replace={replace}
         scroll={scroll}
@@ -55,8 +95,14 @@ export function SmartLink({ href, prefetch, replace, scroll, rel, ...rest }: Sma
   return <a href={href} rel={safeRel} {...rest} />;
 }
 
-/** The current path. (A single-language store has no locale prefix to strip.) */
+/** The current path without the /en prefix. */
 export function usePathnameWithoutLocale(): string {
-  return usePathname() ?? '/';
+  return stripLocale(usePathname() ?? '/');
+}
+
+/** /en/foo → /foo, /en → /. */
+export function stripLocale(pathname: string): string {
+  if (pathname === '/en') return '/';
+  return pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
 }
 

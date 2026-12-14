@@ -20,6 +20,9 @@ import { getCanonicalSiteUrl } from '@/core/lib/site-url';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { resolveStoreName, buildTitleTemplate } from '@/core/lib/store-name';
 import { buildMetaDescription } from '@/core/lib/seo';
+import { getRequestLocale } from '@/core/lib/request-locale';
+import { LocaleProvider } from '@/core/providers/locale-provider';
+import { getDirection } from '@/i18n';
 import './globals.css';
 
 // Atelier: Assistant (clean Hebrew grotesque) for body, Frank Ruhl Libre
@@ -38,7 +41,11 @@ import './globals.css';
 // the layout's fetch), then the build-time NEXT_PUBLIC_STORE_NAME, then the
 // scaffold literal — see core/lib/store-name.ts.
 export async function generateMetadata(): Promise<Metadata> {
-  const [baseUrl, storeInfo] = await Promise.all([getCanonicalSiteUrl(), fetchStoreInfo()]);
+  const [baseUrl, storeInfo, locale] = await Promise.all([
+    getCanonicalSiteUrl(),
+    fetchStoreInfo(),
+    getRequestLocale(),
+  ]);
   const storeName = resolveStoreName(storeInfo);
   return {
   metadataBase: new URL(baseUrl),
@@ -49,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
   description: buildMetaDescription(storeInfo?.metaDescription) || storeName,
   openGraph: {
     siteName: storeName,
-    locale: 'he_IL',
+    locale: locale === 'en' ? 'en_US' : 'he_IL',
     type: 'website',
   },
   robots: {
@@ -65,6 +72,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const nonce = await getNonce();
+  const locale = await getRequestLocale();
   const pixelSrc = getPixelScriptUrl();
 
   // Merchant-driven layout chrome — fetched server-side. Each call falls back
@@ -101,7 +109,7 @@ export default async function RootLayout({
   const seoStrings = await getServerNamespace('seo');
 
   return (
-    <html lang="he" dir="rtl" data-scroll-behavior="smooth">
+    <html lang={locale} dir={getDirection(locale)} data-scroll-behavior="smooth">
       <head>
         {/* No Organization JSON-LD here. This layout wraps EVERY page, and the
             homepage already emits the full Organization + WebSite block
@@ -136,6 +144,7 @@ export default async function RootLayout({
         ) : null}
       </head>
       <body className={`${sans.variable} ${serif.variable} font-sans`}>
+        <LocaleProvider locale={locale}>
         <StoreProvider
           initialStoreInfo={storeInfo}
           initialRegions={regionInfo.regions}
@@ -165,6 +174,7 @@ export default async function RootLayout({
           <CartDrawer />
           <BrainerceBotWidget />
         </StoreProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

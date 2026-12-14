@@ -8,7 +8,7 @@ import * as React from 'react';
 import { XCircle } from 'lucide-react';
 import { Link, SmartLink } from '@/core/lib/navigation';
 import type { Content } from 'brainerce';
-import { messages as staticMessages } from '@/i18n';
+import { getServerNamespace } from '@/core/lib/server-messages';
 import { IconSocial } from '@/ui/shared/icons';
 import { resolveNavUrl } from '@/ui/layout/nav-url';
 import { NewsletterSignup } from '@/ui/layout/newsletter-signup';
@@ -27,8 +27,8 @@ const PHONE_TEL = '0527665466';
 const linkCls = 'text-[#E9D9A6] underline-offset-4 transition-colors hover:text-gold hover:underline';
 
 export async function SiteFooter({ footer, storeName }: SiteFooterProps) {
-  const t = (staticMessages.footer ?? {}) as Record<string, string>;
-  const tj = (staticMessages.judaica ?? {}) as Record<string, string>;
+  const t = await getServerNamespace('footer');
+  const tj = await getServerNamespace('judaica');
 
   const data = footer?.data;
   const columns = data?.columns ?? [];
