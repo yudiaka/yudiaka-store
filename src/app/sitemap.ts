@@ -117,11 +117,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const storeInfo = await client.getStoreInfo().catch(() => null);
   const supportedLocales = storeInfo?.i18n?.supportedLocales ?? [];
   const defaultLoc = storeInfo?.i18n?.defaultLocale ?? storeInfo?.language ?? '';
-  // Only the Hebrew (default-language) URLs are listed. The other storefront languages serve the same Hebrew
-  // product texts (nothing is translated), so listing them handed Google hundreds of duplicate pages.
-  void supportedLocales;
-  const isMultiLocale = false;
-  const locales = isMultiLocale ? supportedLocales : undefined;
+  // Hebrew (default) and English only: those are the languages the catalog is translated into. Any other
+  // storefront language would serve untranslated Hebrew texts, i.e. duplicate pages, so it is never listed.
+  const SITEMAP_LOCALES = ['he', 'en'];
+  const listedLocales = supportedLocales.filter((loc) => loc === defaultLoc || SITEMAP_LOCALES.includes(loc));
+  const isMultiLocale = listedLocales.length > 1;
+  const locales = isMultiLocale ? listedLocales : undefined;
 
   // Indexable static routes. Cart/checkout/account/login are noindex — never
   // list them here.
@@ -136,7 +137,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/shipping-returns', priority: 0.4 },
     { path: '/accessibility', priority: 0.3 },
   ];
-  const staticPages: MetadataRoute.Sitemap = (isMultiLocale ? supportedLocales : ['']).flatMap(
+  const staticPages: MetadataRoute.Sitemap = (isMultiLocale ? listedLocales : ['']).flatMap(
     (loc) => {
       const prefix = !isMultiLocale || loc === defaultLoc ? '' : `/${loc}`;
       return staticPaths.map(({ path, priority }) => ({
