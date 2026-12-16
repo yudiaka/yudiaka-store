@@ -24,7 +24,6 @@ import { LanguageSwitcher } from '@/ui/layout/language-switcher';
 import { IconMenu } from '@/ui/shared/icons';
 import { ChevronDown } from 'lucide-react';
 import { resolveNavUrl } from '@/ui/layout/nav-url';
-import { getRequestLocale } from '@/core/lib/request-locale';
 import { CATEGORY_GROUPS, FLAT_NAV, categoryHref } from './judaica-nav';
 
 interface SiteHeaderProps {
@@ -41,8 +40,6 @@ const linkCls =
 
 export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
   const t = await getServerNamespace('judaica');
-  // The English name is longer: on narrow screens the buttons wrap below it instead of hiding it.
-  const wrapCls = (await getRequestLocale()) === 'en' ? 'flex-wrap gap-y-2' : '';
   const data = header?.data;
   const logo = data?.logo;
   const cta = data?.cta;
@@ -62,7 +59,8 @@ export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
   return (
     <header className="chrome-navy wash-navy sticky top-0 z-40 border-b-2 border-gold text-foreground">
       <div className="container-narrow">
-        <div className={`flex items-center justify-between gap-4 py-4 ${wrapCls}`}>
+        {/* On narrow screens the buttons wrap below the store name instead of hiding it. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
           <Link href="/" aria-label={brandLabel} className="flex min-w-0 flex-col rounded-lg">
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element -- merchant-supplied URL
