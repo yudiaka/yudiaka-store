@@ -7,7 +7,7 @@
  */
 import type { LegalDoc } from '@/ui/legal/legal-content';
 
-const BUSINESS = 'Yehudale Yudiaka';
+const BUSINESS = 'Yehudale Judaica';
 const CONTACT_HOURS = 'Sunday–Thursday, 14:00–17:00 (Israel time)';
 const CONTACT_LINE =
   'Phone: [+972-52-766-5466](tel:+972527665466) · Email: [yudiaka@yudiaka.com](mailto:yudiaka@yudiaka.com)';
