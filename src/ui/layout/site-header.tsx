@@ -75,7 +75,7 @@ export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
             )}
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 max-[359px]:gap-1 sm:gap-2">
             <HeaderSearch />
             {cta ? (
               <SmartLink href={resolveNavUrl(cta.url)} className="btn-gold btn-sm hidden lg:inline-flex">
@@ -144,8 +144,8 @@ export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
           aria-label={t.mainNav}
           className="hidden border-t border-[#C9A227]/40 py-3 lg:block"
         >
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {nav.map((entry) =>
+          <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 xl:gap-x-6">
+            {nav.map((entry, i) =>
               entry.kind === 'link' ? (
                 <li key={entry.href}>
                   <SmartLink href={entry.href} className={linkCls}>
@@ -158,7 +158,8 @@ export async function SiteHeader({ header, storeName }: SiteHeaderProps) {
                     {entry.label}
                     <ChevronDown size={16} aria-hidden="true" />
                   </SmartLink>
-                  <ul className="invisible absolute start-0 top-full z-50 mt-2 min-w-[13rem] rounded-xl border border-[#C9A227]/60 bg-card-surface p-2 opacity-0 shadow-[0_10px_24px_rgba(14,23,53,0.14)] transition-opacity group-focus-within/dd:visible group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:opacity-100">
+                  {/* The last menu opens toward the page, or it would stick out past the screen edge. */}
+                  <ul className={`${i >= nav.length - 2 ? 'end-0' : 'start-0'} invisible absolute top-full z-50 mt-2 min-w-[13rem] rounded-xl border border-[#C9A227]/60 bg-card-surface p-2 opacity-0 shadow-[0_10px_24px_rgba(14,23,53,0.14)] transition-opacity group-focus-within/dd:visible group-focus-within/dd:opacity-100 group-hover/dd:visible group-hover/dd:opacity-100`}>
                     {entry.items.map((sub) => (
                       <li key={sub.href}>
                         <SmartLink

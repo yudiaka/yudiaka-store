@@ -25,7 +25,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       lang={isEnglish ? 'he' : 'en'}
       className={
         className ??
-        'inline-flex h-11 items-center justify-center rounded-full border-2 border-[#E6C565] px-3 text-sm font-bold text-[#E6C565] hover:bg-[#C9A227] hover:text-[#0E1735]'
+        'inline-flex h-11 items-center justify-center rounded-full border-2 border-[#E6C565] px-3 max-[359px]:px-1.5 text-sm font-bold text-[#E6C565] hover:bg-[#C9A227] hover:text-[#0E1735]'
       }
       aria-label={isEnglish ? 'עברית – מעבר לאתר בעברית' : 'English – switch to the English site'}
     >
