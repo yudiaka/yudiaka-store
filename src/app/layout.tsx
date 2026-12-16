@@ -19,7 +19,7 @@ import { getPixelScriptUrl } from '@/core/lib/pixel';
 import { getCanonicalSiteUrl } from '@/core/lib/site-url';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { resolveStoreName, buildTitleTemplate } from '@/core/lib/store-name';
-import { STORE_NAME_EN } from '@/core/lib/localize-store-info';
+import { STORE_NAME_EN, shareImage } from '@/core/lib/localize-store-info';
 import { buildMetaDescription } from '@/core/lib/seo';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { LocaleProvider } from '@/core/providers/locale-provider';
@@ -59,6 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
     siteName: storeName,
     locale: locale === 'en' ? 'en_US' : 'he_IL',
     type: 'website',
+    ...shareImage(locale),
   },
   robots: {
     index: true,

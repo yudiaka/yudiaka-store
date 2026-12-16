@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImage } from '@/core/lib/localize-store-info';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { notFound } from 'next/navigation';
 import { Link } from '@/core/lib/navigation';
@@ -60,7 +61,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     alternates: { canonical },
     // `openGraph` replaces the root layout's object wholesale rather than
     // merging into it; the store name is added by the title template.
-    openGraph: { title, description, type: 'website' },
+    openGraph: { title, description, type: 'website', ...shareImage(locale) },
   };
 }
 

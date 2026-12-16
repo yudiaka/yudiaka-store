@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareImage } from '@/core/lib/localize-store-info';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { BrainerceError } from 'brainerce';
@@ -82,7 +83,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         ...(storeInfo?.name ? { siteName: storeInfo.name } : {}),
         type: 'website',
-        images: category.image ? [{ url: category.image, alt: category.name }] : [],
+        images: category.image
+          ? [{ url: category.image, alt: category.name }]
+          : (shareImage(locale).images ?? []),
       },
       twitter: {
         card: 'summary_large_image',

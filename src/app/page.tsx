@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { Suspense } from 'react';
 import { getServerClient } from '@/core/lib/brainerce.server';
-import { localizeStoreInfo } from '@/core/lib/localize-store-info';
+import { localizeStoreInfo, shareImage } from '@/core/lib/localize-store-info';
 import { getRegionId } from '@/core/lib/region.server';
 import { HOME_FEATURED_LIMIT } from '@/core/lib/listing-query';
 import { localizedAlternates } from '@/core/lib/localized-metadata';
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description,
         siteName: storeInfo.name,
         type: 'website',
+        ...shareImage(locale),
       },
       twitter: {
         card: 'summary_large_image',
