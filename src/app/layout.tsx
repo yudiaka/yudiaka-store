@@ -19,6 +19,7 @@ import { getPixelScriptUrl } from '@/core/lib/pixel';
 import { getCanonicalSiteUrl } from '@/core/lib/site-url';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { resolveStoreName, buildTitleTemplate } from '@/core/lib/store-name';
+import { STORE_NAME_EN } from '@/core/lib/localize-store-info';
 import { buildMetaDescription } from '@/core/lib/seo';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { LocaleProvider } from '@/core/providers/locale-provider';
@@ -46,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
     fetchStoreInfo(),
     getRequestLocale(),
   ]);
-  const storeName = resolveStoreName(storeInfo);
+  const storeName = resolveStoreName(storeInfo, locale === 'en' ? STORE_NAME_EN : undefined);
   return {
   metadataBase: new URL(baseUrl),
   title: {
@@ -104,7 +105,7 @@ export default async function RootLayout({
   ]);
   // One resolved name for the JSON-LD, the header and the footer. Live data
   // first; the scaffold-time literal is only the last fallback.
-  const storeName = resolveStoreName(storeInfo);
+  const storeName = resolveStoreName(storeInfo, locale === 'en' ? STORE_NAME_EN : undefined);
   // Feed title in the request locale (a literal "Blog" was every language's).
   const seoStrings = await getServerNamespace('seo');
 

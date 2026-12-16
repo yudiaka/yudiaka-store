@@ -25,6 +25,7 @@ import { getCanonicalSiteUrl } from '@/core/lib/site-url';
 
 import { defaultLocale } from '@/i18n';
 import { getServerClient, fetchStoreInfo, getBlogPostOnce } from '@/core/lib/brainerce.server';
+import { localizeStoreInfo } from '@/core/lib/localize-store-info';
 import { localePath } from '@/core/lib/locale-path';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { sanitizeHtml } from '@/core/lib/sanitize';
@@ -101,7 +102,10 @@ export default async function BlogPostPage({ params }: PageProps) {
     // 403 from the channel's origin check, a network error) throws and
     // surfaces as the error it is instead of masquerading as a missing post.
     getBlogPostOnce(locale, slug),
-    client.getStoreInfo().catch(() => null),
+    client
+      .getStoreInfo()
+      .then((info) => localizeStoreInfo(info, locale))
+      .catch(() => null),
   ]);
   if (!post) {
     // The slug may have been renamed — 301 to the current slug so the old

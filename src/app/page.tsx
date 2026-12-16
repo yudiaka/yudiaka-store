@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getRequestLocale } from '@/core/lib/request-locale';
 import { Suspense } from 'react';
 import { getServerClient } from '@/core/lib/brainerce.server';
+import { localizeStoreInfo } from '@/core/lib/localize-store-info';
 import { getRegionId } from '@/core/lib/region.server';
 import { HOME_FEATURED_LIMIT } from '@/core/lib/listing-query';
 import { localizedAlternates } from '@/core/lib/localized-metadata';
@@ -31,7 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     await params;
     // The page language comes from the URL (/en/... → English), resolved by the middleware.
     const locale: string = await getRequestLocale();
-    const storeInfo = await (await getServerClient(locale)).getStoreInfo();
+    const storeInfo = localizeStoreInfo(
+      await (await getServerClient(locale)).getStoreInfo(),
+      locale
+    );
     const description = buildMetaDescription(storeInfo.metaDescription) || undefined;
     // Keyword-bearing home title: the store name alone told Google nothing about what is sold here.
     const homeTitle =
@@ -87,7 +91,10 @@ export default async function HomePage({ params }: Props) {
     }
   ).banners;
   const [storeInfo, intro, heroBanners, featured] = await Promise.all([
-    client.getStoreInfo().catch(() => null),
+    client
+      .getStoreInfo()
+      .then((info) => localizeStoreInfo(info, locale))
+      .catch(() => null),
     client.content.richText.get('main').catch(() => null),
     bannersApi ? bannersApi.get('home-hero').catch(() => null) : Promise.resolve(null),
     // The featured grid, fetched here so the initial HTML carries real

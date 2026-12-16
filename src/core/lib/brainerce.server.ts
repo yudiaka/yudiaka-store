@@ -5,6 +5,7 @@ import { pickPublicStoreInfo, type PublicStoreInfo } from '@/core/lib/store-info
 import { getRequestOrigin } from '@/core/lib/site-url';
 import { installHostedReadCache } from '@/core/lib/hosted-read-cache';
 import { getRequestLocale } from '@/core/lib/request-locale';
+import { localizeStoreInfo } from '@/core/lib/localize-store-info';
 import { defaultLocale } from '@/i18n';
 
 /**
@@ -212,7 +213,8 @@ export const fetchStoreInfo = cache(async (locale?: string): Promise<PublicStore
     });
     if (!res.ok) return null;
     const text = await readBackendBody(res);
-    return pickPublicStoreInfo(text ? JSON.parse(text) : {});
+    const info = pickPublicStoreInfo(text ? JSON.parse(text) : {});
+    return localizeStoreInfo(info, locale ?? (await getRequestLocale()));
   } catch {
     return null;
   }

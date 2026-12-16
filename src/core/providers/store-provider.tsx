@@ -26,6 +26,8 @@ import { CartProvider, useCart as useCartSnapshot, useCartStore } from 'brainerc
 import { SALES_CHANNEL_ID, getClient, initClient } from '@/core/lib/brainerce';
 import { pickRegion, readRegionCookie, writeRegionCookie } from '@/core/lib/region';
 import { pickPublicStoreInfo, type PublicStoreInfo } from '@/core/lib/store-info';
+import { localizeStoreInfo } from '@/core/lib/localize-store-info';
+import { useLocale } from '@/core/providers/locale-provider';
 import {
   pickPublicCapabilities,
   type PublicStoreCapabilities,
@@ -326,6 +328,7 @@ export function StoreProvider({
   // Seed from server-rendered data when available so SSR consumers (PriceDisplay,
   // FreeShippingBar, locale-aware UI, etc.) render with real values from frame 0
   // instead of falling back to USD/defaults until hydration completes.
+  const locale = useLocale();
   const [storeInfo, setStoreInfo] = useState<PublicStoreInfo | null>(initialStoreInfo);
   const [storeLoading, setStoreLoading] = useState(!initialStoreInfo);
   const [capabilities, setCapabilities] = useState<PublicStoreCapabilities | null>(null);
@@ -406,12 +409,12 @@ export function StoreProvider({
     if (!initialStoreInfo) {
       client
         .getStoreInfo()
-        .then((raw) => setStoreInfo(pickPublicStoreInfo(raw)))
+        .then((raw) => setStoreInfo(localizeStoreInfo(pickPublicStoreInfo(raw), locale)))
         .catch(console.error)
         .finally(() => setStoreLoading(false));
     }
 
-  }, [refreshAuth, initialStoreInfo]);
+  }, [refreshAuth, initialStoreInfo, locale]);
 
 
   // Fetch the channel's capabilities once, on mount. Deliberately its own
