@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         type: 'website',
         images: category.image
           ? [{ url: category.image, alt: category.name }]
-          : (shareImage(locale).images ?? []),
+          : locale === 'en' ? shareImage(locale).images : [],
       },
       twitter: {
         card: 'summary_large_image',

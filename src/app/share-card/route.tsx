@@ -4,16 +4,17 @@ import { resolveStoreName } from '@/core/lib/store-name';
 import { brandLogo } from '@/core/lib/store-info';
 
 /**
- * Default Open Graph card for every page that doesn't set its own og:image
+ * A plain route and not Next's `opengraph-image` file convention on purpose: the convention
+ * overrides the per-language image set in the root layout (see `shareImage()`).
+ *
+ * Default Open Graph card for every Hebrew page that doesn't set its own og:image
  * (home, /products, /faq, /contact, content pages without an OG image).
  * Product / category / blog pages override this with their real images.
  *
  * Without this file, any page lacking an image gets NO social card at all —
  * a bare-domain link in WhatsApp/Facebook/X renders as plain text.
  */
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
-export const alt = 'Store';
+const size = { width: 1200, height: 630 };
 
 /**
  * Satori (the OG renderer) ships a Latin-only default font, so a Hebrew store name would render as
@@ -26,10 +27,10 @@ export const alt = 'Store';
 async function loadFonts(): Promise<{ latin: ArrayBuffer; hebrew: ArrayBuffer } | null> {
   try {
     const [latin, hebrew] = await Promise.all([
-      fetch(new URL('../fonts/og/noto-sans-latin-700.woff', import.meta.url)).then((r) =>
+      fetch(new URL('../../fonts/og/noto-sans-latin-700.woff', import.meta.url)).then((r) =>
         r.arrayBuffer()
       ),
-      fetch(new URL('../fonts/og/noto-sans-hebrew-700.woff', import.meta.url)).then((r) =>
+      fetch(new URL('../../fonts/og/noto-sans-hebrew-700.woff', import.meta.url)).then((r) =>
         r.arrayBuffer()
       ),
     ]);
@@ -63,7 +64,7 @@ async function loadLogo(url: string | null | undefined): Promise<string | null> 
   }
 }
 
-export default async function OpenGraphImage() {
+export async function GET() {
   const info = await fetchStoreInfo();
   // Live name first, then the build-time NEXT_PUBLIC_STORE_NAME, then the
   // scaffold literal — the card must never read a stale baked name while the

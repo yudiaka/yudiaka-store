@@ -25,7 +25,7 @@ import { getCanonicalSiteUrl } from '@/core/lib/site-url';
 
 import { defaultLocale } from '@/i18n';
 import { getServerClient, fetchStoreInfo, getBlogPostOnce } from '@/core/lib/brainerce.server';
-import { localizeStoreInfo } from '@/core/lib/localize-store-info';
+import { localizeStoreInfo, shareImage } from '@/core/lib/localize-store-info';
 import { localePath } from '@/core/lib/locale-path';
 import { getServerNamespace } from '@/core/lib/server-messages';
 import { sanitizeHtml } from '@/core/lib/sanitize';
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         ? [{ url: post.ogImageUrl }]
         : post.coverImageUrl
           ? [{ url: post.coverImageUrl }]
-          : undefined,
+            : locale === 'en' ? shareImage(locale).images : undefined,
     },
   };
 }

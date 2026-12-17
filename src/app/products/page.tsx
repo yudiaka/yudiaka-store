@@ -61,7 +61,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     alternates: { canonical },
     // `openGraph` replaces the root layout's object wholesale rather than
     // merging into it; the store name is added by the title template.
-    openGraph: { title, description, type: 'website', ...shareImage(locale) },
+    openGraph: { title, description, type: 'website', ...(locale === 'en' ? shareImage(locale) : {}) },
   };
 }
 

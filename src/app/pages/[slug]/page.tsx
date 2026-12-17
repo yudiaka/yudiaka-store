@@ -40,7 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // Canonical per page: the root layout no longer sets one, and the one it
     // used to set named the homepage as the canonical of every page without its own.
     alternates: (await localizedAlternates(`/pages/${slug}`)).alternates,
-    openGraph: seo.ogImage ? { images: [{ url: seo.ogImage }] } : undefined,
+    // Omitted, not `undefined`, without an own image: the layout's share image then stays.
+    ...(seo.ogImage ? { openGraph: { images: [{ url: seo.ogImage }] } } : {}),
   };
 }
 

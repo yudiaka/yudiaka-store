@@ -11,14 +11,15 @@ const META_DESCRIPTION_EN =
   'Yehudale Judaica – Mizmor LeToda and handmade Judaica on parchment, drawings and ritual items. A special Jewish gift. Home delivery or pickup in Ramat Shlomo, Jerusalem.';
 
 /**
- * Share image for English pages that have no image of their own. Spread into `openGraph`:
- * an explicit `images` there wins over app/opengraph-image.tsx, which Hebrew pages keep.
+ * Default share image, for pages that have no image of their own. Spread into `openGraph`.
+ * English: a static card with the English name. Hebrew: the card drawn by app/share-card.
  */
 export function shareImage(locale: string | undefined) {
-  if (locale !== 'en') return {};
-  return {
-    images: [{ url: '/media/share-en.jpg', width: 1200, height: 630, alt: STORE_NAME_EN }],
-  };
+  const image =
+    locale === 'en'
+      ? { url: '/media/share-en.jpg', alt: STORE_NAME_EN }
+      : { url: '/share-card', alt: "יהודל'ה יודיאקה" };
+  return { images: [{ ...image, width: 1200, height: 630 }] };
 }
 
 export function localizeStoreInfo<T extends { name?: string; metaDescription?: string | null }>(
